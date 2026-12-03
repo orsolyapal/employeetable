@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
 <?import javafx.scene.layout.Pane?>
 
-
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" />
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.EmployeeSceneController">
+   <children>
+      <TableView fx:id="tblEmployee" layoutX="41.0" layoutY="46.0" prefHeight="214.0" prefWidth="469.0">
+        <columns>
+          <TableColumn fx:id="tblColEmpId" prefWidth="43.0" text="ID" />
+          <TableColumn fx:id="tblColEmpName" prefWidth="193.0" text="Név" />
+            <TableColumn fx:id="tblColEmpCity" prefWidth="111.0" text="Település" />
+            <TableColumn fx:id="tblColEmpSalary" prefWidth="121.0" text="Fizetés" />
+        </columns>
+      </TableView>
+   </children>
+</Pane>
