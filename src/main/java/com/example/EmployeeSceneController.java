@@ -3,9 +3,12 @@ package com.example;
 import java.util.ArrayList;
 import java.util.List;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 public class EmployeeSceneController {
@@ -26,6 +29,21 @@ public class EmployeeSceneController {
     private TableView<Employee> tblEmployee;
 
     @FXML
+    private Button btnAddEmployee;
+
+    @FXML
+    private TextField txtFldCity;
+
+    @FXML
+    private TextField txtFldId;
+
+    @FXML
+    private TextField txtFldName;
+
+    @FXML
+    private TextField txtFldSalary;
+
+    @FXML
     void initialize() {
         tblColEmpId.setCellValueFactory(new PropertyValueFactory<>("id"));
         tblColEmpName.setCellValueFactory(new PropertyValueFactory<>("name"));
@@ -33,12 +51,33 @@ public class EmployeeSceneController {
         tblColEmpSalary.setCellValueFactory(new PropertyValueFactory<>("salary"));
 
         List<Employee> employeeList = new ArrayList<>(); 
-        employeeList.add(new Employee(1, "Erős István", "Budapest", 500000));
-        employeeList.add(new Employee(2, "Kiss István", "Szeged", 20000));
-        employeeList.add(new Employee(3, "Nagy Géza", "Budapest", 1000000));
-        employeeList.add(new Employee(4, "Szabó István", "Debrecen", 400000));
-        employeeList.add(new Employee(5, "Horváth István", "Budapest", 800000));
+
+        for(int i = 0; i < 25; i++) {
+            employeeList.add(new Employee(i, "FirstName" + i + " LastName" + i, "City00" + i, 1000 * i));
+        }
 
         tblEmployee.getItems().addAll(employeeList);
+    }
+
+    @FXML
+    void onClickAddEmployeeBtn(ActionEvent event) {
+        Employee employee = new Employee();
+        
+        //int id =tblEmployee.getItems().size();
+
+        employee.setId(Integer.parseInt(txtFldId.getText()));
+        employee.setName(txtFldName.getText());
+        employee.setCity(txtFldCity.getText());
+        employee.setSalary(Integer.parseInt(txtFldSalary.getText()));
+
+        tblEmployee.getItems().add(employee);
+        clearTextFields();
+    }
+
+    private void clearTextFields() {
+        txtFldId.clear();
+        txtFldName.clear();
+        txtFldCity.clear();
+        txtFldSalary.clear();
     }
 }
